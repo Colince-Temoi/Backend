@@ -1,0 +1,13 @@
+#As you can see, I'm trying to start a service with the name qdrant and this Docker container service has to start by using the qdrant Docker image, the same details I'm trying to provide.
+#And the qdrant container, I want this to be started at these two ports. By using the 6333 port number, this Qdrant vector database, it is going to support the HTTP protocol, whereas by using the 6334, it is going to support the gRPC protocol.
+#All these configurations I'm trying to provide based upon the official documentation of the Qdrant. If you want to know more details about Qdrant, please read its official documentation.
+services:
+  qdrant:
+    image: 'qdrant/qdrant:v1.17.0'
+    ports:
+      - '6333:6333'
+      - '6334:6334'
+#  redis:
+#    image: 'redis:latest'
+#    ports:
+#      - '6379:6379'
