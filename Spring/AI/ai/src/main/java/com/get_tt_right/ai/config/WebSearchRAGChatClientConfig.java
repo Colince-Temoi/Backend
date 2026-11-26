@@ -28,8 +28,8 @@ public class WebSearchRAGChatClientConfig {
     @Bean("webSearchRAGChatClient")
     public ChatClient chatClient(OpenAiChatModel openAiChatModel,
                                  ChatMemory chatMemory, RestClient.Builder restClientBuilder) {
-        Advisor loggerAdvisor = new SimpleLoggerAdvisor();
-        Advisor tokenUsageAdvisor = new TokenUsageAuditAdvisor();
+//        Advisor loggerAdvisor = new SimpleLoggerAdvisor(); // This is a duplicate as we have already injected the respective advisor globally.
+//        Advisor tokenUsageAdvisor = new TokenUsageAuditAdvisor(); // This is a duplicate as we have already injected the respective advisor globally.
         Advisor memoryAdvisor = MessageChatMemoryAdvisor.builder(chatMemory).build();
         ChatClient.Builder chatClientBuilder = ChatClient.builder(openAiChatModel);
         var webSearchRAGAdvisor = RetrievalAugmentationAdvisor.builder()
@@ -37,7 +37,10 @@ public class WebSearchRAGChatClientConfig {
                         .restClientBuilder(restClientBuilder).maxResults(5).build())
                 .build();
         return chatClientBuilder
-                .defaultAdvisors(List.of(loggerAdvisor, memoryAdvisor, tokenUsageAdvisor,
+                .defaultAdvisors(List.of(
+//                        loggerAdvisor,
+                        memoryAdvisor,
+//                        tokenUsageAdvisor,
                         webSearchRAGAdvisor))
                 .build();
     }

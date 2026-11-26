@@ -24,8 +24,10 @@ public class OpenChatClientConfig {
                                  SemanticCacheAdvisor semanticCacheAdvisor) {
         ChatClient.Builder chatClientBuilder = ChatClient.builder(openAiChatModel);
         return chatClientBuilder
-                .defaultAdvisors(List.of(new SimpleLoggerAdvisor(),
-                        new TokenUsageAuditAdvisor(), semanticCacheAdvisor))
+                .defaultAdvisors(List.of(
+//                        new SimpleLoggerAdvisor(), // This is a duplicate as we have already injected the respective advisor globally.
+//                        new TokenUsageAuditAdvisor(), // This is a duplicate as we have already injected the respective advisor globally.
+                        semanticCacheAdvisor))
                 .build();
     }
 }

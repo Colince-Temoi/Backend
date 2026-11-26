@@ -120,14 +120,14 @@ public class HybridRagChatClientConfig {
             RetrievalAugmentationAdvisor hybridRetrievalAugmentationAdvisor,
             SemanticCacheAdvisor semanticCacheAdvisor) {
         
-        Advisor loggerAdvisor = new SimpleLoggerAdvisor();
+//        Advisor loggerAdvisor = new SimpleLoggerAdvisor(); // This is a duplicate as we have already injected the respective advisor globally.
         Advisor memoryAdvisor = MessageChatMemoryAdvisor.builder(hybridChatMemory).build();
         
         return ChatClient.builder(openAiChatModel)
                 .defaultAdvisors(List.of(
-                        loggerAdvisor,
+//                        loggerAdvisor,
                         memoryAdvisor,
-                        new TokenUsageAuditAdvisor(),
+//                        new TokenUsageAuditAdvisor(), // This is a duplicate as we have already injected the respective advisor globally.
                         hybridRetrievalAugmentationAdvisor,
                         semanticCacheAdvisor))
                 .build();

@@ -27,7 +27,8 @@ import java.util.List;
 @Configuration
 public class ChatMemoryChatClientConfig {
 
-    /** Inside this ChatMemoryChatClientConfig class, I'm going to create a @Bean() method, which is going to create the bean of type ChatMemory. Check out its docstring for more details. To this method I'm going to inject the bean of type JdbcChatMemoryRepository with the variable name jdbcChatMemoryRepository. This bean is going to be created automatically by the Spring AI framework.
+    /**Chat memory related configurations.
+     * Inside this ChatMemoryChatClientConfig class, I'm going to create a @Bean() method, which is going to create the bean of type ChatMemory. Check out its docstring for more details. To this method I'm going to inject the bean of type JdbcChatMemoryRepository with the variable name jdbcChatMemoryRepository. This bean is going to be created automatically by the Spring AI framework.
      * The customization that I want to make is related to the bean of type MessageWindowChatMemory. That's why what I'll do is, by using the MessageWindowChatMemory class I'm going to invoke the builder() method followed by there are methods like maxMessages using which you can control the maximum messages that framework needs to consider while populating the ChatMemory. Let me invoke the same, to this method I'm going to pass a int value 10. Using this 10 value I'm telling to the framework to consider a maximum of last 10 messages.
      * Next, I need to invoke the chatMemoryRepository method and pass the bean of type JdbcChatMemoryRepository followed by towards the end I need to invoke the build() method. Like this whatever bean that we are going to get from this code/logi, I'm going to return from this method by using the return keyword. And that is going to create a bean of type ChatMemory. The same is what we are trying to inject to chatMemoryChatClient bean method below where the ChatClient bean is getting created. Save changes, do build and then restart your application.
      * I'm going to send the message "What is your name ?" with the username JJ02 and LLM is going to respond your name is John Doe. Let's try to test some negative scenarios. I'll try to mention some new username JJ03, if I send this request since LLM does not have any clue it is going to send the I'm sorry response. This gives a confirmation to us everything is working even with these new changes that we have developed so far.
@@ -71,7 +72,7 @@ public class ChatMemoryChatClientConfig {
                                         , RetrievalAugmentationAdvisor  retrievalAugmentationAdvisor
                                         , SemanticCacheAdvisor semanticCacheAdvisor) {
 //        var options = OpenAiChatOptions.builder().model("gpt-5.4-mini").temperature(0.8);
-        Advisor loggerAdvisor = new SimpleLoggerAdvisor();
+//        Advisor loggerAdvisor = new SimpleLoggerAdvisor(); // This is a duplicate as we have already injected the advisor globally.
         Advisor memoryAdvisor = MessageChatMemoryAdvisor.builder(chatMemory).build();
         ChatClient.Builder chatClientBuilder = ChatClient.builder(openAiChatModel);
 //        chatClientBuilder
@@ -89,9 +90,10 @@ public class ChatMemoryChatClientConfig {
 //        .defaultUser("How can you help me ?");
 //        return chatClientBuilder.build();
         return chatClientBuilder
-                .defaultAdvisors(List.of(loggerAdvisor
-                                        , memoryAdvisor
-                                        ,new TokenUsageAuditAdvisor()
+                .defaultAdvisors(List.of(
+//                                        loggerAdvisor, // This is a duplicate as we have already injected the respective advisor globally.
+//                                        new TokenUsageAuditAdvisor(),  // This is a duplicate as we have already injected the respective advisor globally.
+                                         memoryAdvisor
                                         ,retrievalAugmentationAdvisor
                                         ,semanticCacheAdvisor)
                                 )
